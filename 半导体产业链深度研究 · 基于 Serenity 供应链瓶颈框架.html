@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)file:///C:/Users/lenovo/.claude/skills/serenity-skill/dashboard/semiconductor-fund-interview.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体产业链深度研究 · 基于 Serenity 供应链瓶颈框架</title>
+<style>
+:root {
+  --bg: #f7f8fa; --card: #fff; --border: #e0e4ea; --text: #1a1f2e;
+  --dim: #6b7388; --gold: #b8780a; --green: #1d7a4c; --red: #c0392b;
+  --blue: #2563aa; --purple: #6b3fa0; --teal: #0d7a6e;
+  --tag-bg: #eef1f6; --tag-text: #4a5568;
+  --badge-r: #fef0f0; --badge-b: #eef4fd; --badge-g: #edf8f2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+.wrap{max-width:1340px;margin:0 auto;padding:24px 28px}
+
+/* Hero */
+.hero{padding:48px 20px 32px;text-align:center;border-bottom:2px solid var(--border);margin-bottom:36px}
+.hero .eyebrow{font-size:12px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:clamp(26px,4vw,42px);font-weight:900;color:#0d1117;letter-spacing:-0.5px;margin-bottom:8px}
+.hero h1 span{color:var(--gold)}
+.hero .sub{color:var(--dim);font-size:15px;max-width:650px;margin:0 auto}
+.hero .meta{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--dim)}
+.hero .meta span{padding:4px 14px;background:var(--tag-bg);border-radius:12px}
+
+/* Section header */
+.sh{display:flex;align-items:center;gap:12px;margin:48px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sh .num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
+.sh .tt{font-size:20px;font-weight:800;color:#0d1117}
+.sh .st{font-size:12px;color:var(--dim);margin-left:auto}
+
+/* Dashboard cards */
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.dc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px}
+.dc .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.dc .val{font-size:28px;font-weight:900;color:#0d1117}
+.dc .chg{font-size:12px;margin-top:4px}
+.dc .chg.up{color:var(--green)}
+.dc .chg.warn{color:var(--red)}
+
+/* Chain stack */
+.cstack{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:42px 1fr 300px;gap:14px;align-items:start;padding:16px 20px;border-radius:10px;border:1px solid var(--border);background:var(--card);transition:.15s}
+.crow:hover{border-color:#b0bec5;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.crow .ci{font-size:28px;text-align:center;padding-top:2px}
+.crow .cm .cn{font-weight:700;font-size:15px;color:#0d1117;margin-bottom:3px}
+.crow .cm .cd{font-size:12px;color:var(--dim);margin-bottom:5px}
+.crow .cm .ctg{display:flex;gap:4px;flex-wrap:wrap}
+.crow .cm .ctg span{font-size:10px;padding:2px 8px;border-radius:4px;background:var(--tag-bg);color:var(--tag-text)}
+.crow .cr{font-size:11px;color:#4a5568;line-height:1.7}
+.crow .cr b{color:#1a1f2e}
+.crow .cr .h{color:var(--green);font-weight:600}
+.crow .cr .r{color:var(--red);font-weight:700}
+.crow .cr .sz{font-size:10px;color:var(--dim);display:block;margin-top:2px}
+
+.L1{border-left:4px solid #2e7d32} .L2{border-left:4px solid #e65100}
+.L3{border-left:4px solid #1565c0} .L4{border-left:4px solid #7b1fa2}
+.L5{border-left:4px solid #00838f} .L6{border-left:4px solid #c62828}
+.L7{border-left:4px solid #6d4c41} .L8{border-left:4px solid #ef6c00}
+
+.bott-flag{display:inline-block;background:var(--badge-r);color:var(--red);font-size:10px;font-weight:700;padding:1px 7px;border-radius:3px;margin-left:6px}
+
+/* Tables */
+.tbl-wrap{max-width:1100px;margin:0 auto;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 14px;background:#f0f2f6;color:var(--dim);font-size:10px;letter-spacing:1px;font-weight:700;border-bottom:2px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px}
+tr:hover td{background:#fafbfc}
+.star5{color:var(--red);font-weight:900}
+.star4{color:#e57373;font-weight:700}
+.star3{color:var(--gold)}
+.strong-e{color:var(--green);font-weight:700}
+.mid-e{color:var(--gold);font-weight:600}
+.weak-e{color:var(--red)}
+
+/* Progress bars */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px}
+.pcard .plbl{display:flex;justify-content:space-between;margin-bottom:8px}
+.pcard .pnm{font-weight:700;font-size:14px}
+.pcard .ppct{font-weight:800;font-size:16px}
+.pbar{height:8px;background:#eef1f6;border-radius:4px;overflow:hidden;margin-bottom:6px}
+.pfill{height:100%;border-radius:4px}
+.pcard .pnote{font-size:11px;color:var(--dim);line-height:1.5}
+
+/* Signal cards */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;max-width:1100px;margin:0 auto}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.sc .semoji{font-size:20px;margin-bottom:4px}
+.sc .sttl{font-size:12px;font-weight:700;margin-bottom:2px}
+.sc .sdesc{font-size:11px;color:var(--dim)}
+.sc.on{border-color:#e0b0b0;background:#fffafa}
+.sc.on .sttl{color:var(--red)}
+
+/* Risk grid */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+.rc .rt{font-weight:700;font-size:13px;color:var(--red);margin-bottom:4px}
+.rc .rd{font-size:12px;color:#4a5568;line-height:1.6}
+
+/* Flow diagram */
+.flow{max-width:1000px;margin:20px auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;text-align:center;overflow-x:auto}
+.flow .fr{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.flow .fn{padding:10px 18px;border-radius:8px;border:1px solid var(--border);font-size:12px;font-weight:600;white-space:nowrap;background:var(--tag-bg)}
+.flow .fa{color:var(--gold);font-size:18px}
+.flow .fn.big{padding:14px 22px;font-size:14px}
+
+/* Quote box */
+.quote{max-width:1000px;margin:20px auto;padding:20px 24px;background:#fdf8ed;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:14px;line-height:1.8}
+.quote strong{color:var(--gold)}
+
+/* Check list */
+.chklist{max-width:900px;margin:20px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.chk{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.chk .ch{font-weight:700;font-size:13px;color:var(--blue);margin-bottom:4px}
+.chk .cd{font-size:12px;color:#4a5568;line-height:1.6}
+
+/* Footer */
+.ft{text-align:center;color:var(--dim);font-size:11px;padding:40px 20px 20px;border-top:1px solid var(--border);margin-top:48px;line-height:1.8}
+.ft strong{color:#4a5568}
+
+/* Profit pool */
+.ppool{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0}
+.ppseg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;text-align:center;font-size:11px;color:#fff;min-width:60px}
+.ppseg .pppct{font-weight:900;font-size:16px;margin-bottom:2px}
+.ppseg .ppnm{opacity:.85}
+
+@media(max-width:768px){
+  .crow{grid-template-columns:30px 1fr}.crow .cr{display:none}
+  .flow .fr{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="eyebrow">Serenity Supply-Chain Bottleneck Framework × Semiconductor Deep Dive</div>
+  <h1>半导体产业链<span>瓶颈研究</span></h1>
+  <p class="sub">基于 Serenity 九步逆向拆链法：热点主题 → 系统变化 → 8层产业链 → 稀缺卡点识别 → 候选池筛选 → 三级证据核验 → 优先排序 → 证伪条件 → 核查清单</p>
+  <div class="meta">
+    <span>📅 2026年6月</span>
+    <span>📊 数据源：WSTS / SEMI / 公司年报 / 券商研报</span>
+    <span>🔗 覆盖：A股 · 港股 · 美股 · 台股 · 日股</span>
+    <span>📐 候选池 50+ · 信息源 25+ · 瓶颈层 6 · 优先标的 6</span>
+  </div>
+</div>
+
+<!-- ═══════ DASHBOARD ═══════ -->
+<div class="sh"><div class="num">Ⅰ</div><div class="tt">Step 1+2 核心指标 — 划定范围 &amp; 系统变化</div><div class="st">Scope · System Change · Serenity Step 1-2</div></div>
+
+<div class="dash">
+  <div class="dc">
+    <div class="lbl">全球半导体市场 (2026E)</div>
+    <div class="val">$9,750亿</div>
+    <div class="chg up">▲ +25% YoY (WSTS)</div>
+  </div>
+  <div class="dc">
+    <div class="lbl">九大 CSP 资本开支 (2026E)</div>
+    <div class="val">$6,000-8,300亿</div>
+    <div class="chg up">▲ +90% YoY</div>
+  </div>
+  <div class="dc">
+    <div class="lbl">中国半导体自给率</div>
+    <div class="val">~18%</div>
+    <div class="chg warn">先进制程仅 1.7%</div>
+  </div>
+  <div class="dc">
+    <div class="lbl">台积电 CoWoS 产能缺口</div>
+    <div class="val" style="color:var(--red);">40 万片</div>
+    <div class="chg warn">缓解至少到 2027</div>
+  </div>
+  <div class="dc">
+    <div class="lbl">HBM4 产能状态</div>
+    <div class="val" style="color:var(--red);">全售罄</div>
+    <div class="chg warn">三家供应商锁至 2028</div>
+  </div>
+  <div class="dc">
+    <div class="lbl">大基金三期规模</div>
+    <div class="val">3,440 亿</div>
+    <div class="chg up">70% 投向设备材料</div>
+  </div>
+</div>
+
+<!-- ═══════ FRAMEWORK: SERENITY 9-STEP PIPELINE ═══════ -->
+<div class="sh"><div class="num">Ⅱ</div><div class="tt">Serenity 九步研究流水线</div><div class="st">Research Pipeline · 热点 → 系统 → 产业链 → 卡点 → 标的</div></div>
+
+<div class="flow">
+  <div style="text-align:center;font-size:11px;color:var(--dim);margin-bottom:12px;letter-spacing:2px;">
+    每一步都有明确的输入/输出/验证标准，确保研究可复现、结论可追溯
+  </div>
+  <div class="fr">
+    <div class="fn"><b>Step 1</b><br>划定范围<br><small>市场·主题·窗口</small></div>
+    <div class="fa">→</div>
+    <div class="fn"><b>Step 2</b><br>翻译系统变化<br><small>需求→约束→瓶颈</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="border-color:var(--gold);background:#fdf8ed;"><b>Step 3</b><br>拆8层产业链<br><small>从沙到系统</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="border-color:var(--red);background:var(--badge-r);"><b>Step 4</b><br>找稀缺层<br><small>8信号叠加</small></div>
+    <div class="fa">→</div>
+    <div class="fn"><b>Step 5</b><br>建候选池<br><small>50+ 跨市场标的</small></div>
+  </div>
+  <div class="fr" style="margin-top:6px">
+    <div class="fn"><b>Step 6</b><br>三级证据核验<br><small>公告 &gt; 媒体 &gt; 社媒</small></div>
+    <div class="fa">→</div>
+    <div class="fn"><b>Step 7</b><br>加权排序<br><small>瓶颈×证据×估值×风险</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="border-color:var(--red);background:var(--badge-r);"><b>Step 8</b><br>证伪条件<br><small>什么会推翻判断</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="border-color:var(--blue);background:var(--badge-b);"><b>Step 9</b><br>核查清单<br><small>公告·事件·宏观</small></div>
+  </div>
+</div>
+
+<div class="quote">
+  <strong>核心原则（来自 Serenity 方法论）：</strong>不直接找股票，先拆产业链层级。<strong>先排产业链层级，再排公司。</strong>找到"供给最紧、扩产最难、替代最慢"的瓶颈环节，再从那个环节里反向映射上市公司、核验证据、排出优先级。越上游越集中——EDA 两家占 62%，光刻胶日系四家占 85%+，EUV 光刻机 ASML 一家 100% 垄断。这不是"贵"的问题，是"一旦断供，整条链停摆"。
+</div>
+
+<!-- ═══════ VALUE CHAIN ═══════ -->
+<div class="sh"><div class="num">Ⅲ</div><div class="tt">Step 3 产业链拆解 — 从沙子到系统，8层逐级穿透</div><div class="st">Value Chain · Serenity Step 3</div></div>
+
+<div class="quote">
+  <strong>🔍 Serenity 问：</strong>下游谁在花钱？中游谁在组装？上游谁在卡脖子？每层的供应商数量、集中度、扩产周期分别是多少？哪个环节"客户没有它就做不出产品"？
+</div>
+
+<div class="cstack">
+
+  <div class="crow L8">
+    <div class="ci">🏢</div>
+    <div class="cm">
+      <div class="cn">第8层 · 终端需求 &amp; 资本开支源 <span style="font-weight:400;color:var(--dim);">— 需求确定性的"锚"</span></div>
+      <div class="cd">全球芯片消费中国占 41.4%，AI 服务器+汽车电子+智能手机是三大引擎</div>
+      <div class="ctg"><span>AI 服务器</span><span>智能手机</span><span>汽车电子</span><span>HPC</span><span>IoT</span></div>
+    </div>
+    <div class="cr">
+      <b>AWS / Azure / GCP</b> — 2026 Capex $6000-8300亿 (+90%)<br>
+      <b>Apple / 华为 / 小米</b> — 消费电子<br>
+      <span class="sz">📏 市场规模参考：全球半导体 $9750亿 (2026E)</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 系统集成 ↓</div>
+
+  <div class="crow L7">
+    <div class="ci">🖥️</div>
+    <div class="cm">
+      <div class="cn">第7层 · 系统集成 &amp; OEM/ODM</div>
+      <div class="cd">芯片→模组→整机→数据中心。价值量最大但利润率最薄 (~3-6%)，核心看产能分配权</div>
+      <div class="ctg"><span>AI服务器 ODM</span><span>手机组装</span><span>汽车 Tier1</span></div>
+    </div>
+    <div class="cr">
+      <b>工业富联 / 广达 / 纬创</b> — AI 服务器 ODM<br>
+      <span class="h">浪潮 / 曙光 / 华勤技术</span> — 国内<br>
+      <span class="sz">📏 参考：AI服务器 2026 出货 ~200万台</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 封装测试 ↓</div>
+
+  <div class="crow L6">
+    <div class="ci">📦</div>
+    <div class="cm">
+      <div class="cn">第6层 · 封装测试 (OSAT + Advanced Packaging) <span class="bott-flag">⚠ 瓶颈层</span></div>
+      <div class="cd">CoWoS 决定 AI 芯片能否出货。台积电月产能 13-14万片，缺口 40万片，扩产至少到 2027</div>
+      <div class="ctg"><span>CoWoS</span><span>Chiplet</span><span>HBM 堆叠</span><span>混合键合</span><span>面板级封装</span></div>
+    </div>
+    <div class="cr">
+      <b>台积电 CoWoS</b> — 2026 月产能 13-14万片 · NVIDIA 锁定 60%<br>
+      <b>日月光(ASE) / Amkor</b> — OSAT 双雄<br>
+      <span class="h">长电科技 / 通富微电 / 华天科技</span><br>
+      <span class="r">🔥 HBM3e 良率 98.5%（长电）反超三星 96%</span><br>
+      <span class="sz">📏 先进封装市场：CAGR 10.6% → 2029 占封测市场 50%</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 晶圆制造 ↓</div>
+
+  <div class="crow L5">
+    <div class="ci">🏭</div>
+    <div class="cm">
+      <div class="cn">第5层 · 晶圆制造 (Foundry + IDM) <span class="bott-flag">⚠ 瓶颈层</span></div>
+      <div class="cd">先进制程仅 TSMC + Samsung 两家。EUV 对华禁售。单座先进厂投资 &gt;$200亿</div>
+      <div class="ctg"><span>N2(2nm)</span><span>3nm GAA</span><span>EUV</span><span>成熟制程</span></div>
+    </div>
+    <div class="cr">
+      <b>TSMC 台积电</b> — 全球代工 71% · N2 2026Q2 量产<br>
+      <b>Samsung Foundry</b> — ~13% · 3nm GAA<br>
+      <b>Intel 18A</b> — High-NA EUV 率先装机<br>
+      <span class="h">中芯国际 (5.1%) · 华虹半导体</span><br>
+      <span class="r">🔥 先进制程(≤14nm) 国产化率仅 1.7%</span><br>
+      <span class="sz">📏 先进制程代工毛利 50%+ · 成熟制程 ~25-35%</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 芯片设计 ↓</div>
+
+  <div class="crow L4">
+    <div class="ci">🧠</div>
+    <div class="cm">
+      <div class="cn">第4层 · 芯片设计 (Fabless + IDM)</div>
+      <div class="cd">AI GPU 英伟达 75%+，但 Chiplet + ASIC 趋势正在分散格局。国产昇腾/海光追赶</div>
+      <div class="ctg"><span>GPU/AI</span><span>CPU</span><span>ASIC</span><span>HBM</span><span>模拟</span></div>
+    </div>
+    <div class="cr">
+      <b>NVIDIA</b> — AI GPU 75%+ · $1937亿 数据中心营收<br>
+      <b>Qualcomm / Broadcom / AMD</b> — Fabless 三强<br>
+      <span class="h">华为海思 / 海光 / 寒武纪</span> — 国产 AI<br>
+      <span class="sz">📏 全球 Fabless 市场 ~$2500亿 · GPU 毛利 60-70%</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 制造设备 ↓</div>
+
+  <div class="crow L3">
+    <div class="ci">⚙️</div>
+    <div class="cm">
+      <div class="cn">第3层 · 半导体设备 <span class="bott-flag">⚠ 瓶颈层</span></div>
+      <div class="cd">设备占晶圆厂投资 75-80%。EUV 100% ASML 垄断。刻蚀/清洗国产突破最快</div>
+      <div class="ctg"><span>光刻(24%)</span><span>刻蚀(20%)</span><span>沉积(20%)</span><span>CMP</span><span>量测(9%)</span></div>
+    </div>
+    <div class="cr">
+      <b>ASML</b> 🇳🇱 — EUV <b>100%</b> 垄断 · High-NA $3.5亿/台<br>
+      <b>AMAT / Lam / TEL / KLA</b> — 美日五强<br>
+      <span class="h">北方华创 / 中微 / 拓荆 / 盛美</span><br>
+      <span class="r">🔥 光刻机国产化率 &lt;5% · 刻蚀 30-40%</span><br>
+      <span class="sz">📏 全球设备市场 $1350亿 (2026E) · 设备商毛利 45-55%</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 核心材料 ↓</div>
+
+  <div class="crow L2">
+    <div class="ci">🧪</div>
+    <div class="cm">
+      <div class="cn">第2层 · 半导体材料 &amp; 耗材 <span class="bott-flag">⚠ 瓶颈层</span></div>
+      <div class="cd">日本在硅片/光刻胶绝对统治。认证 12-24 月，一旦进入粘性极强。耗材 = 复购确定性</div>
+      <div class="ctg"><span>12"硅片</span><span>光刻胶</span><span>特气</span><span>CMP</span><span>靶材</span></div>
+    </div>
+    <div class="cr">
+      <b>信越/SUMCO</b> 🇯🇵 — 硅片 50%+<br>
+      <b>JSR/TOK/杜邦</b> — 光刻胶 85%+<br>
+      <span class="h">沪硅 / 南大光电 / 安集 / 江丰电子</span><br>
+      <span class="r">🔥 ArF光刻胶国产化率 &lt;10% · 硅片缺口 75%</span><br>
+      <span class="sz">📏 全球材料市场 $732亿 (2026E)</span>
+    </div>
+  </div>
+  <div style="text-align:center;color:var(--dim);font-size:18px;padding:2px 0;">↓ 设计工具 ↓</div>
+
+  <div class="crow L1">
+    <div class="ci">💻</div>
+    <div class="cm">
+      <div class="cn">第1层 · EDA 工具 &amp; IP 核 <span class="bott-flag">⚠ 瓶颈层</span></div>
+      <div class="cd">Synopsys+Cadence 62%。3nm 签核年费 &gt;$100万/席位。无开源替代。ARM CPU IP 44%</div>
+      <div class="ctg"><span>数字全流程</span><span>模拟/混合</span><span>ARM CPU</span><span>接口IP</span></div>
+    </div>
+    <div class="cr">
+      <b>Synopsys(32%)+Cadence(30%)</b> 🇺🇸 — 双寡头<br>
+      <b>Siemens EDA(13%)</b> 🇩🇪<br>
+      <span class="h">华大九天 / 概伦电子</span> — 国产起步<br>
+      <span class="sz">📏 全球 EDA 市场 $208亿 (2026E) · 毛利 80%+</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROFIT POOL ═══════ -->
+<div class="sh"><div class="num">Ⅳ</div><div class="tt">产业链利润池 — 谁在赚走最多的钱</div><div class="st">Profit Pool · 辅助 Step 3/4 稀缺层判断</div></div>
+
+<div style="max-width:1100px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;">
+  <div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-end;justify-content:center;margin-bottom:12px;">
+    <div class="ppseg" style="background:#2e7d32;width:90px;height:70px;border-radius:6px 0 0 6px;"><div class="pppct">80%+</div><div class="ppnm">EDA/IP</div></div>
+    <div class="ppseg" style="background:#e65100;width:95px;height:75px;"><div class="pppct">45-55%</div><div class="ppnm">设备</div></div>
+    <div class="ppseg" style="background:#1565c0;width:100px;height:80px;"><div class="pppct">50%+</div><div class="ppnm">晶圆代工(先进)</div></div>
+    <div class="ppseg" style="background:#7b1fa2;width:105px;height:85px;"><div class="pppct">60-70%</div><div class="ppnm">GPU/AI设计</div></div>
+    <div class="ppseg" style="background:#00838f;width:85px;height:65px;"><div class="pppct">40-50%</div><div class="ppnm">材料</div></div>
+    <div class="ppseg" style="background:#c62828;width:90px;height:55px;"><div class="pppct">20-35%</div><div class="ppnm">先进封装</div></div>
+    <div class="ppseg" style="background:#6d4c41;width:100px;height:50px;border-radius:0 6px 6px 0;"><div class="pppct">3-6%</div><div class="ppnm">系统集成</div></div>
+  </div>
+  <div style="text-align:center;font-size:11px;color:var(--dim);">毛利率区间（越左越高）· 来源：各公司年报/行业均值</div>
+</div>
+
+<div class="quote" style="margin-top:16px;">
+  <strong>投资含义：</strong>利润最高的环节（EDA/GPAI 设计）往往被美国垄断，A 股的可投标的多集中在利润适中的设备/材料/封测层。成熟制程代工和封测是中国的规模优势层，先进封装是弯道超车的突破口。
+</div>
+
+<!-- ═══════ BOTTLENECK TABLE ═══════ -->
+<div class="sh"><div class="num">Ⅴ</div><div class="tt">Step 4 瓶颈识别 — 8 信号叠加 × 紧缺评级</div><div class="st">Scarce Layer · Serenity Step 4</div></div>
+
+<div class="quote">
+  <strong>🔍 Serenity 问：</strong>每个层级用 8 个量化信号逐一打分：供应商 ≤3 家？认证 &gt;6 月？扩产 &gt;3 年？纯度 6N+？政策禁售？客户紧迫感？<strong>信号叠加越多 → 瓶颈评级越高 → 越值得优先研究。</strong>
+</div>
+
+<div class="sgrid" style="margin-bottom:20px;">
+  <div class="sc on"><div class="semoji">🔢</div><div class="sttl">供应商 ≤3 家</div><div class="sdesc">EUV 1家 · CoWoS 台积电独大 · HBM 3家</div></div>
+  <div class="sc on"><div class="semoji">⏳</div><div class="sttl">认证 &gt;6 月</div><div class="sdesc">车规 24月 · 光刻胶 12-24月 · 设备 6-12月</div></div>
+  <div class="sc on"><div class="semoji">🏗️</div><div class="sttl">扩产 &gt;3 年</div><div class="sdesc">CoWoS 3-4年建厂 · EUV 年产&lt;50台</div></div>
+  <div class="sc on"><div class="semoji">💎</div><div class="sttl">纯度 6N+ 以上</div><div class="sdesc">硅片 11N · 光刻胶 ppb级 · 特气 9N</div></div>
+  <div class="sc on"><div class="semoji">🚫</div><div class="sttl">政策禁售/管制</div><div class="sdesc">EUV 对华禁售 · DUV 维护受限</div></div>
+  <div class="sc"><div class="semoji">🤝</div><div class="sttl">客户紧迫感</div><div class="sdesc">英伟达锁 60% CoWoS · HBM 全售罄</div></div>
+  <div class="sc"><div class="semoji">🏷️</div><div class="sttl">市场标签滞后</div><div class="sdesc">封测=低端→先进封装=核心瓶颈</div></div>
+  <div class="sc"><div class="semoji">💰</div><div class="sttl">下游议价力</div><div class="sdesc">客户越分散→供应商控制力越强</div></div>
+</div>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>瓶颈环节</th><th>供应商</th><th>认证</th><th>扩产</th><th>国产化率</th><th>政策壁垒</th><th>紧缺评级</th><th>投资逻辑</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>EUV 光刻机</b></td>
+  <td class="star5">ASML 100%</td><td>3-5年</td><td>年产&lt;50台</td><td class="weak-e">0%</td><td>对华禁售</td><td class="star5">⭐⭐⭐⭐⭐</td>
+  <td>物理极限+地缘双重瓶颈，无短期替代。ASML 产能上限 = AI 芯片产能上限</td>
+</tr>
+<tr>
+  <td><b>CoWoS 先进封装</b></td>
+  <td class="star5">台积电独大</td><td>6-12月</td><td>3-4年建厂</td><td class="weak-e">&lt;5%等效</td><td>—</td><td class="star5">⭐⭐⭐⭐⭐</td>
+  <td>决定 AI 芯片能否出货。缺口 40 万片到 2027。Chiplet 是中国弯道超车关键路径</td>
+</tr>
+<tr>
+  <td><b>HBM4 内存</b></td>
+  <td class="star5">SK/三星/美光</td><td>6-9月</td><td>12-18月</td><td class="weak-e">~0%</td><td>—</td><td class="star5">⭐⭐⭐⭐⭐</td>
+  <td>2026 产能全售罄锁至 2028。Rubin 单卡配 8 颗 HBM4。国产长鑫 HBM3 2026 底量产</td>
+</tr>
+<tr>
+  <td><b>先进制程制造</b></td>
+  <td class="star5">TSMC+三星</td><td>12-18月</td><td>厂投&gt;$200亿</td><td class="weak-e">1.7%(≤14nm)</td><td>EUV禁售</td><td class="star5">⭐⭐⭐⭐⭐</td>
+  <td>中芯 N+2 等效 7nm 但成本高 40-50%。成熟制程(≥28nm)中国占全球 30%+</td>
+</tr>
+<tr>
+  <td><b>ArF/EUV 光刻胶</b></td><td class="star4">日系 85%+</td><td>12-24月</td><td>配方+纯化</td><td class="weak-e">&lt;10%</td><td>—</td><td class="star4">⭐⭐⭐⭐</td>
+  <td>日本绝对统治。南大光电 ArF 胶 14nm 验证通过。材料认证粘性 = 护城河</td>
+</tr>
+<tr>
+  <td><b>12" 大硅片</b></td><td class="star4">CR5&gt;90%</td><td>12-18月</td><td>厂投 50亿+</td><td class="mid-e">35-40%</td><td>—</td><td class="star4">⭐⭐⭐⭐</td>
+  <td>缺口 75% (需360万片/月，供给90万)。沪硅产业月产30万片，政策强制本土采购</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ═══════ EVIDENCE + RANKING ═══════ -->
+<div class="sh"><div class="num">Ⅵ</div><div class="tt">Step 5-7 候选池 → 证据核验 → 优先排序</div><div class="st">Candidate Universe · Evidence · Ranking · Serenity Step 5-7</div></div>
+
+<div class="quote">
+  <strong>🔍 Serenity 问：</strong>每个候选标的的证据强度够不够？是年报/交易所公告（强证据）还是社交媒体帖子（只能当线索）？按"瓶颈紧密度 × 证据强度 × 估值压力 × 风险"加权排序——先排层级，再排公司。
+</div>
+
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>#</th><th>标的</th><th>卡住环节</th><th>排序逻辑</th><th>关键证据</th><th>证据强度</th><th>主要风险</th></tr></thead>
+<tbody>
+<tr>
+  <td style="color:var(--gold);font-weight:900;">1</td>
+  <td><b>北方华创<br>(002371)</b></td>
+  <td>半导体设备平台</td>
+  <td>国产替代确定性最强：8大类设备全覆盖，PS 6x(海外对标 10-16x)，大基金三期 70% 投向设备材料</td>
+  <td>在手订单 650亿+ · Q1 营收 +25.8% · 覆盖 70% 前道设备品类</td>
+  <td class="strong-e">🟢 强</td>
+  <td>Q1 利润仅 +3.4% · 研发费用吞噬</td>
+</tr>
+<tr>
+  <td style="color:#888;font-weight:700;">2</td>
+  <td><b>中微公司<br>(688012)</b></td>
+  <td>5nm 刻蚀设备</td>
+  <td>技术壁垒最高：CCP 刻蚀进入台积电 5nm 产线，国内唯一，毛利率 49% 远高于行业均值</td>
+  <td>在手订单 280亿+ · Q1 扣非净利 +60% · 台积电供应商</td>
+  <td class="strong-e">🟢 强</td>
+  <td>PS 10x 偏高 · 存储周期可能见顶</td>
+</tr>
+<tr>
+  <td style="color:#888;font-weight:700;">3</td>
+  <td><b>长电科技<br>(600584)</b></td>
+  <td>先进封装 + HBM 封测</td>
+  <td>Chiplet 是非对称竞争核心：XDFOI 等效 CoWoS(成本低 40%)，HBM3e 良率 98.5% 反超三星</td>
+  <td>SK 海力士独家封测 · Capex 100亿 · 华为昇腾全系列订单</td>
+  <td class="strong-e">🟢 强</td>
+  <td>消费电子拖累营收 · 大额折旧压力</td>
+</tr>
+<tr>
+  <td style="color:#888;">4</td>
+  <td><b>沪硅产业<br>(688126)</b></td>
+  <td>12" 大硅片</td>
+  <td>国产化率仅 10%，政策强制 2026 年本土采购 70%。耗材=复购确定性，晶圆厂不停工就持续采购</td>
+  <td>良率 92% · 销量 +27% · 月产能 30万片 · 国内第一</td>
+  <td class="strong-e">🟢 强</td>
+  <td>盈利拐点不确定 · 日系巨头压制价格</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><b>中芯国际<br>(688981)</b></td>
+  <td>晶圆代工</td>
+  <td>大陆唯一先进制程玩家，成熟制程全球 30%+ 产能。但先进制程天花板明确(EUV 禁售)</td>
+  <td>N+2 等效 7nm · AI 订单占 Q1 30% · 28nm 产能利用率 &gt;95%</td>
+  <td class="mid-e">🟡 中</td>
+  <td>先进制程成本高 40-50% · 地缘风险最大</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><b>华大九天<br>(301269)</b></td>
+  <td>EDA 全流程</td>
+  <td>EDA 是芯片设计的上游瓶颈，国产化率 15%。确定性高但天花板低(全球 $208亿市场)</td>
+  <td>切入中芯 7nm 流程 · 国内 EDA 龙头</td>
+  <td class="mid-e">🟡 中</td>
+  <td>Synopsys 生态锁定 · 市场空间有限</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ═══════ DOMESTIC PROGRESS ═══════ -->
+<div class="sh"><div class="num">Ⅶ</div><div class="tt">国产替代进度全景（证据补充）</div><div class="st">Domestic Substitution · 辅助 Step 6 证据核验</div></div>
+
+<div class="pgrid">
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">成熟制程晶圆制造 (≥28nm)</span><span class="ppct" style="color:var(--green);">自给 70%</span></div>
+    <div class="pbar"><div class="pfill" style="width:70%;background:var(--green);"></div></div>
+    <div class="pnote">中芯国际/华虹/晶合集成主导 · 全球成熟产能占 30%+ · 2028 年预计 42%</div>
+  </div>
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">封装测试 (含先进封装)</span><span class="ppct" style="color:var(--green);">36%</span></div>
+    <div class="pbar"><div class="pfill" style="width:36%;background:var(--green);"></div></div>
+    <div class="pnote">全球前十大 OSAT 中国占 3 席 · 长电 XDFOI 等效 CoWoS · 非对称竞争核心抓手</div>
+  </div>
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">刻蚀 / 薄膜沉积设备</span><span class="ppct" style="color:var(--gold);">30-40%</span></div>
+    <div class="pbar"><div class="pfill" style="width:35%;background:var(--gold);"></div></div>
+    <div class="pnote">中微 5nm 刻蚀进台积电 · 北方华创覆盖 70% 前道品类 · 清洗设备 &gt;50%</div>
+  </div>
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">12 英寸硅片</span><span class="ppct" style="color:var(--gold);">35-40%</span></div>
+    <div class="pbar"><div class="pfill" style="width:37%;background:var(--gold);"></div></div>
+    <div class="pnote">沪硅月产 30 万片国内第一 · 缺口 75% · 政策强制本土采购 70%</div>
+  </div>
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">EDA 工具</span><span class="ppct" style="color:var(--red);">~15%</span></div>
+    <div class="pbar"><div class="pfill" style="width:15%;background:var(--red);"></div></div>
+    <div class="pnote">华大九天切入中芯 7nm 流程 · 但 Synopsys+Cadence 仍占 62%</div>
+  </div>
+  <div class="pcard">
+    <div class="plbl"><span class="pnm">ArF / EUV 光刻胶</span><span class="ppct" style="color:var(--red);">&lt;10%</span></div>
+    <div class="pbar"><div class="pfill" style="width:8%;background:var(--red);"></div></div>
+    <div class="pnote">南大光电 ArF 胶 14nm 验证通过 · EUV 为零 · 日系四家占 85%+</div>
+  </div>
+</div>
+
+<!-- ═══════ GLOBAL FLOW ═══════ -->
+<div class="sh"><div class="num">Ⅷ</div><div class="tt">全球竞争格局 — 交叉验证：谁控制了哪一层</div><div class="st">Global Map · 辅助 Step 4 供应商集中度判断</div></div>
+
+<div class="flow">
+  <div class="fr">
+    <div class="fn" style="background:#eef4fd;border-color:var(--blue);">🇺🇸 EDA/IP<br><small>Synopsys+Cadence 62%</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="background:#eef4fd;border-color:var(--blue);">🇺🇸 芯片设计<br><small>NVIDIA 75%+ AI GPU</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="background:#fdf4ed;border-color:var(--gold);">🇳🇱🇺🇸🇯🇵 设备<br><small>ASML AMAT LAM TEL KLA</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="background:#fdf4ed;border-color:var(--gold);">🇯🇵 材料<br><small>信越/SUMCO/JSR 统治</small></div>
+  </div>
+  <div class="fr" style="margin:8px 0;">
+    <div class="fn big" style="background:#f8f0fc;border-color:var(--purple);">🇹🇼 TSMC 台积电<br><small>代工 71% · N2 量产 · CoWoS 独大</small></div>
+    <div class="fa">+</div>
+    <div class="fn big" style="background:#f8f0fc;border-color:var(--purple);">🇰🇷 Samsung + SK Hynix<br><small>HBM4 双龙头 · 3nm GAA</small></div>
+  </div>
+  <div class="fr">
+    <div class="fn" style="background:#f8f0fc;border-color:var(--purple);">🇹🇼🇨🇳 封测<br><small>日月光44% 长电10%</small></div>
+    <div class="fa">→</div>
+    <div class="fn" style="background:#edf8f2;border-color:var(--green);">🇨🇳 中国优势<br><small>成熟制程30%+ · 封测25%+</small></div>
+  </div>
+</div>
+
+<!-- ═══════ RISKS ═══════ -->
+<div class="sh"><div class="num">Ⅸ</div><div class="tt">Step 8 证伪条件 — 什么情况说明这个判断错了</div><div class="st">Failure Conditions · Serenity Step 8</div></div>
+
+<div class="rgrid">
+  <div class="rc"><div class="rt">📉 AI 资本开支见顶回落</div><div class="rd">CSP Capex 增速从 +90% 骤降至 +20% 以下 → 整个半导体需求逻辑松动。这是最大系统性风险，需持续跟踪 AWS/Azure/GCP 季度 Capex</div></div>
+  <div class="rc"><div class="rt">🔄 地缘政治超预期缓和</div><div class="rd">中美科技缓和 → EUV/DUV 出口管制放松 → 国产替代逻辑阶段性弱化，设备材料估值承压</div></div>
+  <div class="rc"><div class="rt">🔧 CoWoS 扩产超预期</div><div class="rd">台积电 AP7/AP8 提前达产 + 英特尔 EMIB/三星 3.3D 加速 → 先进封装缺口从 40 万片缩至 10 万片以内</div></div>
+  <div class="rc"><div class="rt">⚡ 技术路线颠覆</div><div class="rd">硅光子替代电子芯片 / 量子计算商用化加速 → 现有硅基半导体卡点格局被颠覆</div></div>
+  <div class="rc"><div class="rt">💸 估值已 Price-in 完美预期</div><div class="rd">部分标的 PE 透支 3-5 年业绩 → 即使基本面兑现也可能"业绩涨、股价不涨"</div></div>
+  <div class="rc"><div class="rt">🏭 成熟制程产能过剩</div><div class="rd">中国成熟产能占全球 42% 时 → 价格战 → 利用率 &lt;70% → 利润大幅缩水</div></div>
+</div>
+
+<!-- ═══════ NEXT CHECKS ═══════ -->
+<div class="sh"><div class="num">Ⅹ</div><div class="tt">Step 9 核查清单 — 定期报告 · 产业事件 · 宏观指标</div><div class="st">Next Verification · Serenity Step 9</div></div>
+
+<div class="chklist">
+  <div class="chk"><div class="ch">📋 定期报告</div><div class="cd">北方华创 Q2 先进制程设备占比 · 中微 Q2 刻蚀重复订单率 · 长电 HBM 封装单独列示收入 · 沪硅 12" 盈利拐点</div></div>
+  <div class="chk"><div class="ch">📡 产业事件</div><div class="cd">台积电法说会 CoWoS 扩产指引 · 英伟达 GTC 下一代 GPU 架构 · SEMICON China 国产设备新突破 · ASML 季报 EUV 交货量</div></div>
+  <div class="chk"><div class="ch">🌍 宏观指标</div><div class="cd">AWS/Azure/GCP 季度 Capex(核心先行指标) · 美国对华出口管制新规 · 大基金三期投资进度 · WSTS 月度半导体销售额</div></div>
+</div>
+
+<div class="ft">
+  <strong>研究方法：</strong>Serenity 供应链瓶颈逆向拆链框架（九步流水线：划定范围 → 系统变化 → 8层拆链 → 8信号瓶颈识别 → 候选池筛选 → 三级证据核验 → 加权排序 → 证伪条件 → 核查清单） — 每一步都有明确的输入/输出/验证标准，确保研究可复现、结论可追溯<br>
+  <strong>数据来源：</strong>WSTS · SEMI · 各公司 2025 年报及 2026Q1 季报 · 券商研报(中信建投/国金/天风/东吴/招商) · 行业公开数据<br>
+  <strong>数据截止：</strong>2026年6月10日 · 所有市值/估值/价格数据为近似值，使用前请以实时行情复核<br>
+  ⚠️ 本研究基于公开信息整理，所有数据截至 2026 年 6 月，市值/估值需以实时行情复核。
+</div>
+
+</div>
+
+</body></html>
